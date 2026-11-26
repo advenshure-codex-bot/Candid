@@ -1,1 +1,8 @@
 # Placeholder
+*.MOV
+*.mov
+*.mp4
+.env
+/runs/
+/data/
+/test-frame.jpg
