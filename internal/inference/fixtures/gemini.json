@@ -1,0 +1,6 @@
+{
+  "selections": [
+    {"offset_ms": 4200, "score": 0.83, "reason": "Yellow marker is the shared pick in this fixture."},
+    {"offset_ms": 7531, "score": 0.80, "reason": "An offset between frames tests extraction of the next cyan frame."}
+  ]
+}

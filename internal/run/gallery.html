@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candid comparison</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 68rem; margin: 2rem auto; padding: 0 1rem; }
+    h1, h2 { margin-bottom: .25rem; }
+    .models, .frames { display: grid; gap: 1rem; }
+    .models { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+    .frames { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+    figure { margin: 0; }
+    img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+    figcaption { padding: .5rem 0; }
+    small { display: block; }
+    video { display: block; max-width: min(100%, 16rem); margin: .5rem 0; }
+    .anonymous, #blind:checked ~ .models .named { display: none; }
+    #blind:checked ~ .models .anonymous { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>Candid comparison</h1>
+  <p>Synthetic video and fixture selections. <a href="manifest.json">Run manifest</a></p>
+  <details>
+    <summary>View the 10-second clip</summary>
+    <video controls preload="none" src="{{.Clip}}"></video>
+  </details>
+  <input id="blind" type="checkbox">
+  <label for="blind">Hide model names</label>
+  <main class="models">
+    {{range $index, $model := .Models}}
+    <section>
+      <h2><span class="named">{{.Label}}</span><span class="anonymous">Model {{if eq $index 0}}A{{else}}B{{end}}</span></h2>
+      {{if .Frames}}
+      <div class="frames">
+        {{range .Frames}}
+        <figure>
+          <img src="{{.Path}}" alt="Synthetic frame at {{seconds .FrameUS}} seconds in the source" width="540" height="960">
+          <figcaption>
+            {{.Reason}}
+            <small>Clip offset {{.OffsetMS}} ms · Source frame {{seconds .FrameUS}} s · Fixture score {{printf "%.2f" .Score}}</small>
+          </figcaption>
+        </figure>
+        {{end}}
+      </div>
+      {{else}}
+      <p>No selections.</p>
+      {{end}}
+    </section>
+    {{end}}
+  </main>
+</body>
+</html>

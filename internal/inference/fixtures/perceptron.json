@@ -1,0 +1,6 @@
+{
+  "selections": [
+    {"offset_ms": 1000, "score": 0.91, "reason": "Magenta marker appears for one source frame."},
+    {"offset_ms": 4200, "score": 0.76, "reason": "Yellow marker aligns with the second reference time."}
+  ]
+}
